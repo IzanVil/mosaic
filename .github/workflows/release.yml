@@ -37,7 +37,7 @@ jobs:
             args: ''
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Dependencias de sistema de Tauri
         if: matrix.so == 'ubuntu-22.04'
@@ -51,9 +51,9 @@ jobs:
             librsvg2-dev \
             patchelf
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -97,7 +97,7 @@ jobs:
       # línea. Los directorios de bundle son estables, así que se listan.
       - name: Guardar los instaladores como artefacto
         if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mosaic-${{ matrix.so }}
           path: |
@@ -124,7 +124,7 @@ jobs:
             done
           cat "sumas/${{ runner.os }}.txt"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sumas-${{ matrix.so }}
           path: sumas/
@@ -186,7 +186,7 @@ jobs:
 
       - name: Guardar la captura de arranque
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: arranque-${{ matrix.so }}
           path: |
@@ -200,7 +200,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: sumas-*
           merge-multiple: true
@@ -211,7 +211,7 @@ jobs:
         # para que todas las líneas tengan el mismo formato.
         run: sed 's/ \*/  /' sumas/*.txt | sort -k2 > SHA256SUMS.txt && cat SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SHA256SUMS
           path: SHA256SUMS.txt
