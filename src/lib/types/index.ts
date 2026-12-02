@@ -204,7 +204,10 @@ export interface PreferredApps {
 export type GitStateFilter = 'all' | 'dirty' | 'clean' | 'no_repo';
 
 /** Criterio de ordenación del tablero. */
-export type SortOption = 'name' | 'last_opened' | 'created' | 'updated';
+export type SortOption = 'name' | 'last_opened' | 'last_commit' | 'created' | 'updated';
+
+/** Meses sin commits a partir de los cuales un proyecto cuenta como inactivo. `0` no filtra. */
+export type IdleMonths = 0 | 1 | 3 | 6 | 12;
 
 /** Dirección del orden. */
 export type SortDirection = 'asc' | 'desc';
@@ -218,6 +221,8 @@ export interface FilterState {
   pinned_only: boolean;
   /** `false` oculta los proyectos que el escáner ya no encuentra en disco. */
   include_missing: boolean;
+  /** Deja solo los repositorios cuyo último commit es más antiguo que esto. */
+  idle_months: IdleMonths;
   sort: SortOption;
   sort_dir: SortDirection;
 }

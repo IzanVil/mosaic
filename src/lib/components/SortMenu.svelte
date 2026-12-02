@@ -9,6 +9,7 @@
   const OPTIONS = [
     { value: 'name', label: 'orden.nombre' },
     { value: 'last_opened', label: 'orden.ultimaApertura' },
+    { value: 'last_commit', label: 'orden.ultimoCommit' },
     { value: 'created', label: 'orden.alta' },
     { value: 'updated', label: 'orden.actualizacion' },
   ] as const satisfies readonly { value: SortOption; label: Key }[];

@@ -35,8 +35,9 @@ describe('contador de chips', () => {
       git_state: 'dirty',
       pinned_only: true,
       include_missing: false,
+      idle_months: 3,
     };
-    expect(filterChipCount(state)).toBe(6);
+    expect(filterChipCount(state)).toBe(7);
   });
 
   it('no cuenta la ordenación', () => {

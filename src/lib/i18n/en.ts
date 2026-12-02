@@ -102,6 +102,11 @@ export const en: { [K in keyof typeof es]: (typeof es)[K] } = {
   'filtros.gitSinCambios': 'No changes',
   'filtros.gitSinRepo': 'No repository',
   'filtros.lenguaje': 'Language',
+  'filtros.inactividad': 'Inactivity',
+  'filtros.inactividadCualquiera': 'Any',
+  'filtros.sinCommits': ({ n }: N) =>
+    n === 12 ? '1 year without commits' : `${n} ${n === 1 ? 'month' : 'months'} without commits`,
+  'filtros.quitarInactividad': 'Remove the inactivity filter',
   'filtros.soloDestacados': 'Pinned only',
   'filtros.ocultarAusentes': 'Hide missing',
   'filtros.masEtiquetas': ({ n }: N) => `+${n} tags`,
@@ -116,6 +121,7 @@ export const en: { [K in keyof typeof es]: (typeof es)[K] } = {
 
   'orden.nombre': 'Name',
   'orden.ultimaApertura': 'Last opened',
+  'orden.ultimoCommit': 'Last commit',
   'orden.alta': 'Date added',
   'orden.actualizacion': 'Last updated',
   'orden.cambiar': 'Change the sort order',

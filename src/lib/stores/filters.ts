@@ -14,6 +14,7 @@ import type {
   Density,
   FilterState,
   GitStateFilter,
+  IdleMonths,
   SortDirection,
   SortOption,
   ThemeMode,
@@ -30,6 +31,7 @@ export const DEFAULT_FILTERS: FilterState = {
   pinned_only: false,
   // Los ausentes se ven por defecto: esconderlos sin que nadie lo pida sería perderlos.
   include_missing: true,
+  idle_months: 0,
   sort: 'name',
   sort_dir: 'asc',
 };
@@ -37,7 +39,9 @@ export const DEFAULT_FILTERS: FilterState = {
 const PERSIST_DELAY_MS = 500;
 
 const GIT_STATES: GitStateFilter[] = ['all', 'dirty', 'clean', 'no_repo'];
-const SORT_OPTIONS: SortOption[] = ['name', 'last_opened', 'created', 'updated'];
+const SORT_OPTIONS: SortOption[] = ['name', 'last_opened', 'last_commit', 'created', 'updated'];
+/** Plazos del filtro de inactividad, en meses; `0` es «cualquier fecha». */
+export const IDLE_MONTHS: IdleMonths[] = [0, 1, 3, 6, 12];
 const THEMES: ThemeMode[] = ['dark', 'light', 'system'];
 
 /** Búsqueda, filtros y orden que ha elegido el usuario. */
@@ -64,7 +68,8 @@ export function filterChipCount(current: FilterState): number {
     current.languages.length +
     (current.git_state === 'all' ? 0 : 1) +
     (current.pinned_only ? 1 : 0) +
-    (current.include_missing ? 0 : 1)
+    (current.include_missing ? 0 : 1) +
+    (current.idle_months === 0 ? 0 : 1)
   );
 }
 
@@ -115,6 +120,11 @@ export function setPinnedOnly(pinned_only: boolean): void {
 /** Enseña u oculta los proyectos ausentes. */
 export function setIncludeMissing(include_missing: boolean): void {
   filters.update((current) => ({ ...current, include_missing }));
+}
+
+/** Deja solo los repositorios sin commits desde hace `idle_months` meses; `0` lo quita. */
+export function setIdleMonths(idle_months: IdleMonths): void {
+  filters.update((current) => ({ ...current, idle_months }));
 }
 
 /** Cambia el criterio de orden; repetir el mismo invierte la dirección. */
@@ -242,6 +252,7 @@ export function sanitizeViewState(raw: unknown): ViewState {
         typeof stored.include_missing === 'boolean'
           ? stored.include_missing
           : DEFAULT_FILTERS.include_missing,
+      idle_months: oneOf(stored.idle_months, IDLE_MONTHS, DEFAULT_FILTERS.idle_months),
       sort: oneOf(stored.sort, SORT_OPTIONS, DEFAULT_FILTERS.sort),
       sort_dir: stored.sort_dir === 'desc' ? 'desc' : 'asc',
     },
@@ -264,6 +275,6 @@ function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
-function oneOf<T extends string>(value: unknown, allowed: T[], fallback: T): T {
+function oneOf<T extends string | number>(value: unknown, allowed: T[], fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }

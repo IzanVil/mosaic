@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Check, ListFilter, Pin, TriangleAlert, X } from '@lucide/svelte';
+  import { Check, Clock, ListFilter, Pin, TriangleAlert, X } from '@lucide/svelte';
 
   import TagChip from './TagChip.svelte';
   import { t, type Key } from '../i18n';
@@ -8,7 +8,9 @@
     filterChipCount,
     filters,
     hasActiveFilters,
+    IDLE_MONTHS,
     setGitState,
+    setIdleMonths,
     setIncludeMissing,
     setPinnedOnly,
     toggleLanguageFilter,
@@ -85,6 +87,22 @@
           >
             {$t(state.label)}
             {#if $filters.git_state === state.value}
+              <Check size={14} strokeWidth={1.75} class="marca" />
+            {/if}
+          </button>
+        {/each}
+
+        <p class="rotulo separado">{$t('filtros.inactividad')}</p>
+        {#each IDLE_MONTHS as months (months)}
+          <button
+            type="button"
+            class="opcion"
+            role="menuitemradio"
+            aria-checked={$filters.idle_months === months}
+            onclick={() => setIdleMonths(months)}
+          >
+            {months === 0 ? $t('filtros.inactividadCualquiera') : $t('filtros.sinCommits', { n: months })}
+            {#if $filters.idle_months === months}
               <Check size={14} strokeWidth={1.75} class="marca" />
             {/if}
           </button>
@@ -181,6 +199,21 @@
         class="quitar"
         onclick={() => setGitState('all')}
         aria-label={$t('filtros.quitarGit')}
+      >
+        <X size={10} />
+      </button>
+    </span>
+  {/if}
+
+  {#if $filters.idle_months !== 0}
+    <span class="chip">
+      <Clock size={10} />
+      {$t('filtros.sinCommits', { n: $filters.idle_months })}
+      <button
+        type="button"
+        class="quitar"
+        onclick={() => setIdleMonths(0)}
+        aria-label={$t('filtros.quitarInactividad')}
       >
         <X size={10} />
       </button>

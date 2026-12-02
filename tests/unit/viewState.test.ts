@@ -120,3 +120,22 @@ describe('el tema', () => {
     expect(recuperado.theme).toBe('system');
   });
 });
+
+describe('el filtro de inactividad y el orden por commit', () => {
+  it('una vista guardada antes de existir el filtro arranca sin él', () => {
+    const vieja = { filters: { ...DEFAULT_FILTERS, idle_months: undefined }, density: 'comodo' };
+    expect(sanitizeViewState(JSON.parse(JSON.stringify(vieja))).filters.idle_months).toBe(0);
+  });
+
+  it('descarta un plazo que no está en la lista', () => {
+    expect(sanitizeViewState({ filters: { idle_months: 2 } }).filters.idle_months).toBe(0);
+    expect(sanitizeViewState({ filters: { idle_months: '3' } }).filters.idle_months).toBe(0);
+  });
+
+  it('acepta los plazos de la lista y el orden por último commit', () => {
+    for (const months of [1, 3, 6, 12] as const) {
+      expect(sanitizeViewState({ filters: { idle_months: months } }).filters.idle_months).toBe(months);
+    }
+    expect(sanitizeViewState({ filters: { sort: 'last_commit' } }).filters.sort).toBe('last_commit');
+  });
+});

@@ -114,6 +114,11 @@ export const es = {
   'filtros.gitSinCambios': 'Sin cambios',
   'filtros.gitSinRepo': 'Sin repositorio',
   'filtros.lenguaje': 'Lenguaje',
+  'filtros.inactividad': 'Inactividad',
+  'filtros.inactividadCualquiera': 'Cualquiera',
+  'filtros.sinCommits': ({ n }: N) =>
+    n === 12 ? '1 año sin commits' : `${n} ${n === 1 ? 'mes' : 'meses'} sin commits`,
+  'filtros.quitarInactividad': 'Quitar el filtro de inactividad',
   'filtros.soloDestacados': 'Solo destacados',
   'filtros.ocultarAusentes': 'Ocultar ausentes',
   'filtros.masEtiquetas': ({ n }: N) => `+${n} etiquetas`,
@@ -129,6 +134,7 @@ export const es = {
   // Orden
   'orden.nombre': 'Nombre',
   'orden.ultimaApertura': 'Última apertura',
+  'orden.ultimoCommit': 'Último commit',
   'orden.alta': 'Fecha de alta',
   'orden.actualizacion': 'Última actualización',
   'orden.cambiar': 'Cambiar la ordenación',

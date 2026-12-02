@@ -82,9 +82,31 @@ function matchingIds(source: ProjectWithTags[], query: string): Set<number> | nu
   return new Set(results.map((result) => result.item.id));
 }
 
-function matchesFilters(project: ProjectWithTags, current: FilterState): boolean {
+/** Último commit del proyecto, o `null` si no es un repositorio, no tiene commits o aún no se ha leído. */
+function lastCommitAt(project: ProjectWithTags): number | null {
+  return project.git_status?.last_commit_at ?? null;
+}
+
+/** Segundos Unix de hace `months` meses de calendario, contados desde `now`. */
+export function idleCutoff(months: number, now: Date = new Date()): number {
+  const cutoff = new Date(now);
+  cutoff.setMonth(cutoff.getMonth() - months);
+  return Math.floor(cutoff.getTime() / 1000);
+}
+
+function matchesFilters(
+  project: ProjectWithTags,
+  current: FilterState,
+  cutoff: number | null,
+): boolean {
   if (!current.include_missing && project.missing) return false;
   if (current.pinned_only && !project.pinned) return false;
+
+  if (cutoff !== null) {
+    // Sin fecha de commit no se sabe si está parado: no cuenta como inactivo.
+    const last = lastCommitAt(project);
+    if (last === null || last >= cutoff) return false;
+  }
 
   // Varias etiquetas se combinan en OR: vale con tener cualquiera de ellas.
   if (current.tag_ids.length > 0) {
@@ -117,6 +139,8 @@ function compareBy(a: ProjectWithTags, b: ProjectWithTags, current: FilterState)
       return compareNames(a.name, b.name);
     case 'last_opened':
       return (a.last_opened_at ?? 0) - (b.last_opened_at ?? 0);
+    case 'last_commit':
+      return (lastCommitAt(a) ?? 0) - (lastCommitAt(b) ?? 0);
     case 'created':
       return a.created_at - b.created_at;
     case 'updated':
@@ -124,31 +148,36 @@ function compareBy(a: ProjectWithTags, b: ProjectWithTags, current: FilterState)
   }
 }
 
-/** Al ordenar por última apertura, los nunca abiertos van al final en las dos direcciones. */
-function neverOpenedLast(a: ProjectWithTags, b: ProjectWithTags, current: FilterState): number {
+/** Al ordenar por una fecha que puede faltar (apertura, commit), los que no la tienen van al final. */
+function undatedLast(a: ProjectWithTags, b: ProjectWithTags, current: FilterState): number {
   // No son «los más antiguos», son otra categoría: por eso esto va antes de la dirección.
-  if (current.sort !== 'last_opened') return 0;
-  const aNever = a.last_opened_at === null;
-  const bNever = b.last_opened_at === null;
-  if (aNever === bNever) return 0;
-  return aNever ? 1 : -1;
+  let dateOf: (project: ProjectWithTags) => number | null;
+  if (current.sort === 'last_opened') dateOf = (project) => project.last_opened_at;
+  else if (current.sort === 'last_commit') dateOf = lastCommitAt;
+  else return 0;
+  const aNone = dateOf(a) === null;
+  const bNone = dateOf(b) === null;
+  if (aNone === bNone) return 0;
+  return aNone ? 1 : -1;
 }
 
 /** La lista que pinta el tablero: filtrada, buscada y ordenada, con los fijados primero. */
 export const visibleProjects = derived([projects, filters], ([source, current]) => {
   const matches = matchingIds(source, current.query);
+  // Se calcula al derivar: un proyecto que cruza el plazo con la app abierta entra al siguiente cambio.
+  const cutoff = current.idle_months === 0 ? null : idleCutoff(current.idle_months);
 
   const filtered = source.filter(
     (project) =>
-      (matches === null || matches.has(project.id)) && matchesFilters(project, current),
+      (matches === null || matches.has(project.id)) && matchesFilters(project, current, cutoff),
   );
 
   const direction = current.sort_dir === 'asc' ? 1 : -1;
   return filtered.sort((a, b) => {
     if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
 
-    const never = neverOpenedLast(a, b, current);
-    if (never !== 0) return never;
+    const undated = undatedLast(a, b, current);
+    if (undated !== 0) return undated;
 
     const bySort = compareBy(a, b, current) * direction;
     // El nombre desempata, para que dos proyectos con la misma fecha no bailen entre renders.
