@@ -381,6 +381,18 @@ Mundo visual nuevo: paleta, letra y tarjeta. El porqué está en `docs/DESIGN.md
       `scripts/demo/` en cobalto liso
 - [x] Publicado en Mosaic 0.4.0 el 2026-11-19
 
+## Para la 0.5 · EN CURSO
+
+- [x] Ordenar por último commit: los que no tienen fecha (sin repositorio,
+      sin commits o sin leer) van al final en las dos direcciones
+- [x] Filtro «Inactividad»: 1, 3, 6 o 12 meses de calendario sin commits.
+      Un proyecto sin fecha de commit no cuenta como inactivo, porque no se
+      sabe
+- [x] El pie de la tarjeta enseña la fecha por la que se ordena o se filtra:
+      «Último commit hace…» en vez de «Abierto hace…». Antes la fecha del
+      último commit no se veía en ningún sitio
+- [ ] Al publicar: README y web con el filtro nuevo
+
 ## Mantenimiento
 
 - [x] Mosaic 0.4.0 publicado el 2026-11-19: el aspecto Azulejo y `libz-sys`
