@@ -174,6 +174,10 @@ export const es = {
   'tarjeta.noEncontrado': 'No encontrado',
   'tarjeta.sinAbrir': 'Sin abrir',
   'tarjeta.abierto': ({ cuando }: { cuando: string }) => `Abierto ${cuando}`,
+  'tarjeta.ultimoCommit': ({ cuando }: { cuando: string }) => `Último commit ${cuando}`,
+  'tarjeta.sinRepositorio': 'Sin repositorio',
+  'tarjeta.gitSinLeer': 'Git sin leer',
+  'tarjeta.sinCommits': 'Sin commits',
 
   // Etiquetas en tarjetas y selector
   'chip.quitar': ({ nombre }: { nombre: string }) => `Quitar la etiqueta ${nombre}`,

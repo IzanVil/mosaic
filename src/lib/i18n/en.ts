@@ -158,6 +158,10 @@ export const en: { [K in keyof typeof es]: (typeof es)[K] } = {
   'tarjeta.noEncontrado': 'Not found',
   'tarjeta.sinAbrir': 'Never opened',
   'tarjeta.abierto': ({ cuando }: { cuando: string }) => `Opened ${cuando}`,
+  'tarjeta.ultimoCommit': ({ cuando }: { cuando: string }) => `Last commit ${cuando}`,
+  'tarjeta.sinRepositorio': 'No repository',
+  'tarjeta.gitSinLeer': 'Git not read yet',
+  'tarjeta.sinCommits': 'No commits',
 
   'chip.quitar': ({ nombre }: { nombre: string }) => `Remove the ${nombre} tag`,
   'selector.asignar': 'Assign tags',

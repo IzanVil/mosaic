@@ -6,9 +6,11 @@
   import { lang, t } from '../i18n';
   import { openProject } from '../stores/apps';
   import { openProjectDetail } from '../stores/navigation';
+  import { filters } from '../stores/filters';
   import { togglePinned } from '../stores/projects';
   import { unassignTagFromProject } from '../stores/tags';
   import type { ProjectWithTags } from '../types';
+  import { cardDate } from '../utils/cardDate';
   import { formatRelativeTime } from '../utils/format';
   import { parentFolder } from '../utils/path';
   import { tagBand } from '../utils/tagColors';
@@ -32,6 +34,7 @@
   // Solo la carpeta que lo contiene: el nombre ya está encima y repetirlo era ruido.
   let folder = $derived(parentFolder(project.path));
   let band = $derived(tagBand(project.tags.map((tag) => tag.color)));
+  let date = $derived(cardDate(project, $filters));
 
   let branchLabel = $derived(
     status?.branch ?? (status?.last_commit_sha ? status.last_commit_sha.slice(0, 7) : null),
@@ -138,10 +141,20 @@
 
   {#if !compact}
     <footer>
-      <span class="apertura">
-        {project.last_opened_at === null
-          ? $t('tarjeta.sinAbrir')
-          : $t('tarjeta.abierto', { cuando: formatRelativeTime(project.last_opened_at, $lang) })}
+      <span class="fecha">
+        {#if date.kind === 'opened'}
+          {date.at === null
+            ? $t('tarjeta.sinAbrir')
+            : $t('tarjeta.abierto', { cuando: formatRelativeTime(date.at, $lang) })}
+        {:else if date.kind === 'commit'}
+          {$t('tarjeta.ultimoCommit', { cuando: formatRelativeTime(date.at, $lang) })}
+        {:else if date.kind === 'no_repo'}
+          {$t('tarjeta.sinRepositorio')}
+        {:else if date.kind === 'unread'}
+          {$t('tarjeta.gitSinLeer')}
+        {:else}
+          {$t('tarjeta.sinCommits')}
+        {/if}
       </span>
 
       <div class="acciones">
@@ -358,7 +371,7 @@
     min-height: 24px;
   }
 
-  .apertura {
+  .fecha {
     font-size: var(--text-meta);
     color: var(--text-tertiary);
     overflow: hidden;
