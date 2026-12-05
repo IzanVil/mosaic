@@ -9,52 +9,53 @@
 
 :root {
   /* --- Superficies -------------------------------------------------------
-   * Azulejo: blanco esmaltado y cobalto. Todos los neutros llevan una pizca del
-   * matiz 264, el del cobalto, para que el fondo, las tarjetas y el lateral sean
-   * de la misma familia. `raised` y `sunken` son pasos de tono sobre el fondo;
-   * la tarjeta es la única superficie blanca del tablero.
+   * Piedra, el claro por defecto: un gris cálido entre gris y beige (matiz 80).
+   * Todos los neutros llevan una pizca de ese matiz, para que el fondo, las
+   * tarjetas y el lateral sean de la misma familia. `raised` y `sunken` son pasos
+   * de tono sobre el fondo; la tarjeta es la superficie más clara del tablero.
+   * Ni el fondo ni el lateral son de color: el color lo ponen las etiquetas.
    */
-  --surface-base: oklch(97.4% 0.006 262);
-  --surface-raised: oklch(94.5% 0.01 262);
-  --surface-sunken: oklch(91.5% 0.014 262);
-  --surface-overlay: oklch(100% 0 0);
-  --surface-card: oklch(100% 0 0);
+  --surface-base: oklch(96.5% 0.0080 80);
+  --surface-raised: oklch(93.8% 0.0132 80);
+  --surface-sunken: oklch(90.8% 0.0176 80);
+  --surface-overlay: oklch(99.1% 0.0040 80);
+  --surface-card: oklch(99.1% 0.0040 80);
 
-  --border-subtle: oklch(90% 0.016 262);
-  --border-default: oklch(84% 0.024 262);
-  --border-strong: oklch(70% 0.035 262);
+  --border-subtle: oklch(89.0% 0.0200 80);
+  --border-default: oklch(83.0% 0.0244 80);
+  --border-strong: oklch(69.5% 0.0280 80);
 
   /* --- Texto -------------------------------------------------------------
    * Cuatro niveles. El terciario es el suelo de lo legible: por debajo está
    * `disabled`, que no se usa para contenido.
    */
-  --text-primary: oklch(23% 0.05 264);
-  --text-secondary: oklch(41% 0.05 264);
-  --text-tertiary: oklch(50% 0.04 264);
-  --text-disabled: oklch(70% 0.03 264);
+  --text-primary: oklch(22% 0.0220 80);
+  --text-secondary: oklch(40% 0.0220 80);
+  --text-tertiary: oklch(50% 0.0220 80);
+  --text-disabled: oklch(70% 0.0200 80);
 
   /* --- Acento ------------------------------------------------------------
-   * El cobalto del lateral, en el tono que da contraste sobre el fondo. No es el
-   * azul de categoría porque no va solo: el armazón entero es de ese color.
+   * Un tostado de barro, en el tono que da contraste sobre el fondo. Comparte
+   * familia con la piedra, y no es el azul de la categoría.
    */
-  --accent: oklch(45% 0.18 264);
-  --accent-hover: oklch(39% 0.18 264);
-  --accent-active: oklch(34% 0.16 264);
-  --accent-surface: oklch(45% 0.18 264 / 0.09);
-  --accent-border: oklch(45% 0.18 264 / 0.38);
+  --accent: oklch(50% 0.12 45);
+  --accent-hover: oklch(44% 0.12 45);
+  --accent-active: oklch(39% 0.10 45);
+  --accent-surface: oklch(50% 0.12 45 / 0.09);
+  --accent-border: oklch(50% 0.12 45 / 0.38);
 
   /* --- Lateral -----------------------------------------------------------
-   * Una franja de cobalto: el armazón lleva el color de la marca, no solo el
-   * acento. Encima, el texto va en dos claros del mismo matiz y el foco en
-   * blanco, porque el acento no se ve sobre su propio color.
+   * Un paso de tono sobre el fondo, sin color propio. El texto va en dos tonos
+   * de la misma familia y el foco del color del texto, no del acento: así sirve
+   * igual sobre un lateral claro que sobre uno oscuro.
    */
-  --rail-bg: oklch(37% 0.16 264);
-  --rail-bg-active: oklch(45% 0.16 264);
-  --rail-text: oklch(98% 0.01 264);
-  --rail-text-secondary: oklch(86% 0.045 264);
+  --rail-bg: oklch(91% 0.01 80);
+  --rail-bg-active: oklch(86% 0.013 80);
+  --rail-text: oklch(22% 0.010 80);
+  --rail-text-secondary: oklch(42% 0.010 80);
 
-  /* Las cuatro teselas de la marca. */
-  --tile-cobalt: oklch(37% 0.16 264);
+  /* Las cuatro teselas de la marca; `--tile-mark` toma el color de la paleta. */
+  --tile-mark: oklch(56% 0.12 45);
   --tile-ochre: oklch(79% 0.13 82);
   --tile-verdigris: oklch(66% 0.09 175);
   --tile-terracotta: oklch(62% 0.14 40);
@@ -83,43 +84,43 @@
 
   /* --- Sombras -----------------------------------------------------------
    * Teñidas con el matiz de la paleta: una sombra negra pura sobre un fondo
-   * azulado se ve sucia.
+   * cálido se ve sucia.
    */
-  --shadow-sm: 0 1px 2px oklch(23% 0.05 264 / 0.06);
-  --shadow-md: 0 4px 12px oklch(23% 0.05 264 / 0.09), 0 1px 2px oklch(23% 0.05 264 / 0.05);
-  --shadow-lg: 0 16px 40px oklch(23% 0.05 264 / 0.14), 0 2px 6px oklch(23% 0.05 264 / 0.06);
+  --shadow-sm: 0 1px 2px oklch(25% 0.0160 80 / 0.06);
+  --shadow-md: 0 4px 12px oklch(25% 0.0160 80 / 0.09), 0 1px 2px oklch(25% 0.0160 80 / 0.05);
+  --shadow-lg: 0 16px 40px oklch(25% 0.0160 80 / 0.14), 0 2px 6px oklch(25% 0.0160 80 / 0.06);
   --shadow-inset-top: inset 0 1px 0 oklch(100% 0 0 / 0.6);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --surface-base: oklch(17% 0.04 264);
-    --surface-raised: oklch(21.5% 0.045 264);
-    --surface-sunken: oklch(26% 0.05 264);
-    --surface-overlay: oklch(24% 0.05 264);
-    --surface-card: oklch(21.5% 0.045 264);
+    --surface-base: oklch(17% 0.0060 264);
+    --surface-raised: oklch(21.5% 0.0066 264);
+    --surface-sunken: oklch(26% 0.0072 264);
+    --surface-overlay: oklch(24% 0.0072 264);
+    --surface-card: oklch(21.5% 0.0066 264);
 
-    --border-subtle: oklch(29% 0.05 264);
-    --border-default: oklch(36% 0.055 264);
-    --border-strong: oklch(48% 0.055 264);
+    --border-subtle: oklch(29% 0.0072 264);
+    --border-default: oklch(36% 0.0078 264);
+    --border-strong: oklch(48% 0.0078 264);
 
-    --text-primary: oklch(96% 0.01 264);
-    --text-secondary: oklch(81% 0.03 264);
-    --text-tertiary: oklch(67% 0.035 264);
-    --text-disabled: oklch(48% 0.035 264);
+    --text-primary: oklch(96% 0.0024 264);
+    --text-secondary: oklch(81% 0.0048 264);
+    --text-tertiary: oklch(67% 0.0054 264);
+    --text-disabled: oklch(48% 0.0054 264);
 
-    --accent: oklch(75% 0.13 258);
-    --accent-hover: oklch(81% 0.12 258);
-    --accent-active: oklch(69% 0.13 258);
-    --accent-surface: oklch(75% 0.13 258 / 0.14);
-    --accent-border: oklch(75% 0.13 258 / 0.42);
+    --accent: oklch(72% 0.12 258);
+    --accent-hover: oklch(78% 0.11 258);
+    --accent-active: oklch(66% 0.12 258);
+    --accent-surface: oklch(72% 0.12 258 / 0.14);
+    --accent-border: oklch(72% 0.12 258 / 0.42);
 
-    --rail-bg: oklch(30% 0.13 264);
-    --rail-bg-active: oklch(37% 0.14 264);
-    --rail-text: oklch(97% 0.01 264);
-    --rail-text-secondary: oklch(83% 0.05 264);
+    --rail-bg: oklch(23% 0.008 264);
+    --rail-bg-active: oklch(29% 0.01 264);
+    --rail-text: oklch(97% 0.0018 264);
+    --rail-text-secondary: oklch(83% 0.0072 264);
 
-    --tile-cobalt: oklch(52% 0.17 264);
+    --tile-mark: oklch(55% 0.15 258);
     --tile-ochre: oklch(80% 0.12 82);
     --tile-verdigris: oklch(72% 0.09 175);
     --tile-terracotta: oklch(68% 0.13 40);
@@ -140,34 +141,35 @@
   }
 }
 
+/* Grafito, el oscuro por defecto: grises casi sin tinte y el azul solo en el acento. */
 .dark {
-  --surface-base: oklch(17% 0.04 264);
-  --surface-raised: oklch(21.5% 0.045 264);
-  --surface-sunken: oklch(26% 0.05 264);
-  --surface-overlay: oklch(24% 0.05 264);
-  --surface-card: oklch(21.5% 0.045 264);
+  --surface-base: oklch(17% 0.0060 264);
+  --surface-raised: oklch(21.5% 0.0066 264);
+  --surface-sunken: oklch(26% 0.0072 264);
+  --surface-overlay: oklch(24% 0.0072 264);
+  --surface-card: oklch(21.5% 0.0066 264);
 
-  --border-subtle: oklch(29% 0.05 264);
-  --border-default: oklch(36% 0.055 264);
-  --border-strong: oklch(48% 0.055 264);
+  --border-subtle: oklch(29% 0.0072 264);
+  --border-default: oklch(36% 0.0078 264);
+  --border-strong: oklch(48% 0.0078 264);
 
-  --text-primary: oklch(96% 0.01 264);
-  --text-secondary: oklch(81% 0.03 264);
-  --text-tertiary: oklch(67% 0.035 264);
-  --text-disabled: oklch(48% 0.035 264);
+  --text-primary: oklch(96% 0.0024 264);
+  --text-secondary: oklch(81% 0.0048 264);
+  --text-tertiary: oklch(67% 0.0054 264);
+  --text-disabled: oklch(48% 0.0054 264);
 
-  --accent: oklch(75% 0.13 258);
-  --accent-hover: oklch(81% 0.12 258);
-  --accent-active: oklch(69% 0.13 258);
-  --accent-surface: oklch(75% 0.13 258 / 0.14);
-  --accent-border: oklch(75% 0.13 258 / 0.42);
+  --accent: oklch(72% 0.12 258);
+  --accent-hover: oklch(78% 0.11 258);
+  --accent-active: oklch(66% 0.12 258);
+  --accent-surface: oklch(72% 0.12 258 / 0.14);
+  --accent-border: oklch(72% 0.12 258 / 0.42);
 
-  --rail-bg: oklch(30% 0.13 264);
-  --rail-bg-active: oklch(37% 0.14 264);
-  --rail-text: oklch(97% 0.01 264);
-  --rail-text-secondary: oklch(83% 0.05 264);
+  --rail-bg: oklch(23% 0.008 264);
+  --rail-bg-active: oklch(29% 0.01 264);
+  --rail-text: oklch(97% 0.0018 264);
+  --rail-text-secondary: oklch(83% 0.0072 264);
 
-  --tile-cobalt: oklch(52% 0.17 264);
+  --tile-mark: oklch(55% 0.15 258);
   --tile-ochre: oklch(80% 0.12 82);
   --tile-verdigris: oklch(72% 0.09 175);
   --tile-terracotta: oklch(68% 0.13 40);

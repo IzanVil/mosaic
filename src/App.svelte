@@ -374,7 +374,7 @@
     width: 18px;
     height: 18px;
     background:
-      linear-gradient(var(--tile-cobalt), var(--tile-cobalt)) 0 0 / 8px 8px no-repeat,
+      linear-gradient(var(--tile-mark), var(--tile-mark)) 0 0 / 8px 8px no-repeat,
       linear-gradient(var(--tile-ochre), var(--tile-ochre)) 10px 0 / 8px 8px no-repeat,
       linear-gradient(var(--tile-verdigris), var(--tile-verdigris)) 0 10px / 8px 8px no-repeat,
       linear-gradient(var(--tile-terracotta), var(--tile-terracotta)) 10px 10px / 8px 8px no-repeat;
