@@ -391,7 +391,12 @@ Mundo visual nuevo: paleta, letra y tarjeta. El porqué está en `docs/DESIGN.md
 - [x] El pie de la tarjeta enseña la fecha por la que se ordena o se filtra:
       «Último commit hace…» en vez de «Abierto hace…». Antes la fecha del
       último commit no se veía en ningún sitio
+- [x] Cuatro paletas en lugar del cobalto de Azulejo, elegibles en Ajustes →
+      Apariencia: Grafito o Tierra para el tema oscuro, Piedra o Salvia para
+      el claro. El botón de la cabecera sigue cambiando de tema
 - [ ] Al publicar: README y web con el filtro nuevo
+- [ ] Al publicar: capturas, GIF y web con las paletas nuevas (hoy enseñan
+      Azulejo). La web decide aparte si deja el cobalto
 
 ## Mantenimiento
 

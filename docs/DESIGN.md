@@ -6,13 +6,15 @@ viven en `src/lib/styles/tokens.css`; esta página explica, no repite.
 La base se escribió tras la auditoría visual del 2026-09-20, que encontró diez
 problemas concretos; la escala de tamaños, el espaciado, el movimiento y las dos
 densidades responden a ellos. El 2026-11-18 cambió el mundo visual entero: la
-paleta, la letra y la tarjeta son ahora las de «Azulejo».
+paleta, la letra y la tarjeta pasaron a ser las de «Azulejo». El 2026-12-06 se
+fue su paleta de cobalto y llegaron cuatro elegibles (ver «Color»); la letra y
+la tarjeta siguen.
 
 ---
 
 ## Dirección
 
-**Azulejo: blanco esmaltado y cobalto.** El tablero es literalmente un mosaico:
+**Azulejo: la tarjeta como tesela.** El tablero es literalmente un mosaico:
 cada proyecto es una pieza, y su color sale de sus propias etiquetas. El nombre
 de la aplicación y su icono, teselas azules, ya apuntaban ahí.
 
@@ -30,41 +32,67 @@ firma, la cenefa de cada tarjeta. La estructura (lateral, cabecera, rejilla) y
 los controles son los de siempre: en una herramienta, nadie tiene que aprender
 dónde está nada.
 
-El tema claro y el oscuro son igual de completos. El oscuro no invierte el
-claro: conserva el lateral en cobalto y baja el fondo a un azul noche.
+El tema claro y el oscuro son igual de completos, y cada uno tiene dos
+paletas a elegir. El oscuro no invierte el claro: son paletas distintas.
 
 ---
 
 ## Color
 
-**Todos los neutros llevan el matiz 264, el del cobalto**, con poca saturación.
-Así el fondo, las tarjetas y el lateral son de la misma familia, y la pantalla
-no se lee como gris de sistema.
+**Cuatro paletas, dos por tema, y se eligen por separado** en Ajustes →
+Apariencia. El botón de la cabecera sigue decidiendo qué tema se ve (oscuro,
+claro o el del sistema); la paleta dice con qué colores.
+
+| Paleta | Tema | Neutros | Lateral | Acento |
+|---|---|---|---|---|
+| Grafito (por defecto) | oscuro | gris casi sin tinte (264, croma 0,006) | gris un paso más claro | azul |
+| Tierra | oscuro | negro cálido, como el café (60) | terracota | tostado |
+| Piedra (por defecto) | claro | gris cálido entre gris y beige (80) | piedra un paso más oscura | tostado |
+| Salvia | claro | blanco con un punto verde (150) | salvia | verde |
+
+**Por qué se fue el cobalto.** Con Azulejo todo era del matiz 264: fondo marino,
+tarjetas, bordes, textos secundarios, acento y lateral. Era un monocromo azul con
+chispas de color, y cansaba. Ahora el fondo y el lateral apenas tienen color y el
+color lo ponen las etiquetas, que es lo que importa en el tablero. Las cuatro
+salieron de capturas reales de la app con las paletas inyectadas; se eligieron
+entre ocho claros y cuatro oscuros.
+
+**Cómo se aplica.** Grafito y Piedra son los valores por defecto de `.dark` y
+`:root`; Tierra y Salvia son bloques `.dark[data-palette='tierra']` y
+`.light[data-palette='salvia']` que sobrescriben solo color. `utils/theme.ts` y
+el script de `index.html` ponen en `<html>` la clase del tema y `data-palette`
+con la paleta de ese tema, así que no hay destello al arrancar. Dentro de cada
+paleta, los neutros llevan una pizca de su matiz para que fondo, tarjetas y
+lateral sean de la misma familia.
 
 **Superficies.** `base` es el fondo del tablero y de las páginas. `raised` y
 `sunken` son pasos de tono sobre él: las píldoras, los bloques de código y lo
-que está bajo el ratón o seleccionado. `card` es la tarjeta, la única superficie
-blanca del tablero en claro; en oscuro coincide con `raised`. `overlay` es lo
+que está bajo el ratón o seleccionado. `card` es la tarjeta, la superficie más
+clara del tablero en claro; en oscuro coincide con `raised`. `overlay` es lo
 que flota: menús y diálogos.
 
-**El lateral es de cobalto** (`--rail-*`). El armazón lleva el color de la
-marca, no solo el acento: una herramienta gris con un punto de color es la
-opción por defecto sin su pulido. Encima, el texto va en dos claros del mismo
-matiz, las etiquetas con un filo claro (algunos colores se perdían sobre el
-azul) y el foco en blanco, porque el acento no se ve sobre su propio color.
+**El lateral es un paso de tono** (`--rail-*`): más claro que el fondo en
+Grafito, más oscuro en Piedra y Salvia, y de terracota solo en Tierra. El texto
+va en dos tonos de su familia y el foco en el color del texto, no del acento,
+para que sirva igual sobre un lateral claro que sobre uno oscuro.
 
-**El acento es el mismo cobalto**, en el tono que da contraste sobre el fondo.
-No es el azul de categoría porque no va solo: el armazón entero es de ese
-color. Y sigue siendo **solo estado**: lo fijado, la pestaña activa, el foco, la
-rama actual y el contador de filtros. Ni los botones principales ni las cajas de
-aviso van en cobalto.
+**El acento es de cada paleta** y sigue siendo **solo estado**: lo fijado, la
+pestaña activa, el foco, la rama actual y el contador de filtros. Ni los botones
+principales ni las cajas de aviso van en el acento.
 
-Riesgo aceptado: la etiqueta azul de la paleta (`blue`, `#3B82F6`) es de la
-misma familia que el acento. Se distinguen por luminosidad y saturación.
+Riesgo aceptado: algunas etiquetas son de la misma familia que el acento (la
+azul en Grafito, la naranja en Tierra y Piedra, la verde en Salvia). Se
+distinguen por luminosidad y saturación, y el acento nunca va en una tesela de
+etiqueta.
+
+**Contraste medido** (2026-12-06) en las cuatro: texto primario, secundario y
+terciario, acento y texto del lateral pasan de 4,5:1 sobre fondo, tarjeta y
+`raised`. `--border-strong` se queda entre 2,4 y 2,9:1, como en Azulejo: solo
+marca el paso del ratón.
 
 **Semánticos con su superficie incluida**, y sin compartir matiz con el acento:
 un aviso no puede confundirse con un elemento activo. Por eso `info` pasó del
-250 al 215 al llegar el cobalto.
+250 al 215 al llegar el cobalto, y no ha vuelto.
 
 **Cuatro niveles de texto.** Primario, secundario, terciario y deshabilitado. El
 terciario es el suelo de lo legible y pasa de 4,5:1 en todas las superficies
@@ -203,8 +231,10 @@ acento, la chincheta y su grupo, nunca con una raya de color a un lado. Al pasar
 el ratón, el borde se oscurece y asoman la chincheta, el «+» de etiquetas y las
 acciones.
 
-**Marca.** «Mosaic» en 700, precedido de cuatro teselas de 8 px con su llaga:
-cobalto, ocre, verdete y terracota (`--tile-*`).
+**Marca.** «Mosaic» en 700, precedido de cuatro teselas de 8 px con su llaga.
+La primera (`--tile-mark`) toma un color de la paleta; las otras son ocre,
+verdete y terracota (`--tile-*`). El icono de la app y el favicon conservan el
+cobalto: son la marca, no la paleta.
 
 **Rótulos en minúscula y con peso**, no en versal: «Vistas», «Etiquetas» y las
 secciones del panel de filtros. «Fijados» lleva además una tesela del acento,
