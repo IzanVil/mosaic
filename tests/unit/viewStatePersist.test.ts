@@ -15,7 +15,13 @@ vi.mock('../../src/lib/api/settings', () => ({
 }));
 
 import { setViewState } from '../../src/lib/api/settings';
-import { density, startPersistingViewState, toggleDensity } from '../../src/lib/stores/filters';
+import {
+  darkPalette,
+  density,
+  lightPalette,
+  startPersistingViewState,
+  toggleDensity,
+} from '../../src/lib/stores/filters';
 
 const guardar = vi.mocked(setViewState);
 let parar: () => void = () => {};
@@ -24,6 +30,8 @@ beforeEach(() => {
   vi.useFakeTimers();
   guardar.mockClear();
   density.set('comodo');
+  darkPalette.set('grafito');
+  lightPalette.set('piedra');
 });
 
 afterEach(() => {
@@ -44,5 +52,17 @@ describe('guardar la vista', () => {
     await vi.advanceTimersByTimeAsync(2000);
     expect(guardar).toHaveBeenCalledTimes(1);
     expect(JSON.parse(guardar.mock.calls[0]![0]).density).toBe('compacto');
+  });
+
+  it('elegir una paleta se guarda, también la primera vez', async () => {
+    parar = startPersistingViewState();
+    darkPalette.set('tierra');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(guardar).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(guardar.mock.calls[0]![0]).dark_palette).toBe('tierra');
+
+    lightPalette.set('salvia');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(JSON.parse(guardar.mock.calls[1]![0]).light_palette).toBe('salvia');
   });
 });

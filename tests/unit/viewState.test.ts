@@ -12,8 +12,10 @@ import {
   DEFAULT_FILTERS,
   currentViewState,
   cycleTheme,
+  darkPalette,
   density,
   filters,
+  lightPalette,
   setGitState,
   sanitizeViewState,
   sidebarCollapsed,
@@ -28,14 +30,18 @@ beforeEach(() => {
   sidebarCollapsed.set(false);
   density.set('comodo');
   theme.set('dark');
+  darkPalette.set('grafito');
+  lightPalette.set('piedra');
 });
 
 describe('lo que se guarda', () => {
   it('incluye todos los campos del estado de vista', () => {
     expect(Object.keys(currentViewState()).sort()).toEqual([
+      'dark_palette',
       'density',
       'filters',
       'lang',
+      'light_palette',
       'sidebar_collapsed',
       'theme',
     ]);
@@ -118,6 +124,34 @@ describe('el tema', () => {
     cycleTheme();
     const recuperado = sanitizeViewState(JSON.parse(JSON.stringify(currentViewState())));
     expect(recuperado.theme).toBe('system');
+  });
+});
+
+describe('las paletas', () => {
+  it('una vista de la 0.4, sin paletas, arranca con Grafito y Piedra', () => {
+    const vieja = sanitizeViewState({ filters: {}, density: 'comodo', theme: 'light' });
+    expect(vieja.dark_palette).toBe('grafito');
+    expect(vieja.light_palette).toBe('piedra');
+  });
+
+  it('descarta paletas que no existen', () => {
+    const rara = sanitizeViewState({ dark_palette: 'azulejo', light_palette: 7 });
+    expect(rara.dark_palette).toBe('grafito');
+    expect(rara.light_palette).toBe('piedra');
+  });
+
+  it('no acepta una paleta clara como oscura ni al revés', () => {
+    const cruzada = sanitizeViewState({ dark_palette: 'salvia', light_palette: 'tierra' });
+    expect(cruzada.dark_palette).toBe('grafito');
+    expect(cruzada.light_palette).toBe('piedra');
+  });
+
+  it('conserva Tierra y Salvia y sobreviven al viaje por JSON', () => {
+    darkPalette.set('tierra');
+    lightPalette.set('salvia');
+    const recuperado = sanitizeViewState(JSON.parse(JSON.stringify(currentViewState())));
+    expect(recuperado.dark_palette).toBe('tierra');
+    expect(recuperado.light_palette).toBe('salvia');
   });
 });
 

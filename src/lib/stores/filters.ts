@@ -18,9 +18,12 @@ import type {
   SortDirection,
   SortOption,
   ThemeMode,
+  DarkPalette,
+  LightPalette,
   ViewState,
 } from '../types';
 import { debounce } from '../utils/debounce';
+import { DEFAULT_PALETTES } from '../utils/theme';
 
 /** Vista inicial de una instalación nueva. */
 export const DEFAULT_FILTERS: FilterState = {
@@ -43,6 +46,10 @@ const SORT_OPTIONS: SortOption[] = ['name', 'last_opened', 'last_commit', 'creat
 /** Plazos del filtro de inactividad, en meses; `0` es «cualquier fecha». */
 export const IDLE_MONTHS: IdleMonths[] = [0, 1, 3, 6, 12];
 const THEMES: ThemeMode[] = ['dark', 'light', 'system'];
+/** Paletas del tema oscuro, en el orden en que salen en Ajustes. */
+export const DARK_PALETTES: DarkPalette[] = ['grafito', 'tierra'];
+/** Paletas del tema claro, en el orden en que salen en Ajustes. */
+export const LIGHT_PALETTES: LightPalette[] = ['piedra', 'salvia'];
 
 /** Búsqueda, filtros y orden que ha elegido el usuario. */
 export const filters = writable<FilterState>({ ...DEFAULT_FILTERS });
@@ -54,6 +61,12 @@ export const density = writable<Density>('comodo');
 
 /** Tema de la interfaz; arranca en oscuro, el del producto, y `system` sigue al sistema. */
 export const theme = writable<ThemeMode>('dark');
+
+/** Paleta del tema oscuro. */
+export const darkPalette = writable<DarkPalette>(DEFAULT_PALETTES.dark);
+
+/** Paleta del tema claro. */
+export const lightPalette = writable<LightPalette>(DEFAULT_PALETTES.light);
 
 /** `true` si algo recorta la lista, búsqueda incluida; el orden no cuenta. */
 export const hasActiveFilters = derived(
@@ -187,6 +200,8 @@ export async function loadViewState(): Promise<void> {
     sidebarCollapsed.set(parsed.sidebar_collapsed);
     density.set(parsed.density);
     theme.set(parsed.theme);
+    darkPalette.set(parsed.dark_palette);
+    lightPalette.set(parsed.light_palette);
     langPreference.set(parsed.lang);
   } catch {
     /* JSON ilegible: se queda lo que hay. */
@@ -214,6 +229,8 @@ export function startPersistingViewState(): () => void {
     sidebarCollapsed.subscribe(onChange),
     density.subscribe(onChange),
     theme.subscribe(onChange),
+    darkPalette.subscribe(onChange),
+    lightPalette.subscribe(onChange),
     langPreference.subscribe(onChange),
   ];
   subscribing = false;
@@ -231,6 +248,8 @@ export function currentViewState(): ViewState {
     sidebar_collapsed: get(sidebarCollapsed),
     density: get(density),
     theme: get(theme),
+    dark_palette: get(darkPalette),
+    light_palette: get(lightPalette),
     lang: get(langPreference),
   };
 }
@@ -259,6 +278,8 @@ export function sanitizeViewState(raw: unknown): ViewState {
     sidebar_collapsed: source.sidebar_collapsed === true,
     density: source.density === 'compacto' ? 'compacto' : 'comodo',
     theme: oneOf(source.theme, THEMES, 'dark'),
+    dark_palette: oneOf(source.dark_palette, DARK_PALETTES, DEFAULT_PALETTES.dark),
+    light_palette: oneOf(source.light_palette, LIGHT_PALETTES, DEFAULT_PALETTES.light),
     lang: oneOf(source.lang, LANG_PREFERENCES, 'system'),
   };
 }

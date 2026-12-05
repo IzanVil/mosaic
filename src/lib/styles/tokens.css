@@ -189,6 +189,62 @@
   --shadow-inset-top: inset 0 1px 0 oklch(100% 0 0 / 0.06);
 }
 
+/* Tierra, el otro oscuro: negro cálido como el café, lateral de terracota y acento tostado.
+ * Gana a `.dark` y al bloque del sistema por ir después con la misma o más especificidad. */
+.dark[data-palette='tierra'] {
+  --surface-base: oklch(17% 0.0120 60);
+  --surface-raised: oklch(21.5% 0.0132 60);
+  --surface-sunken: oklch(26% 0.0144 60);
+  --surface-overlay: oklch(24% 0.0144 60);
+  --surface-card: oklch(21.5% 0.0132 60);
+  --border-subtle: oklch(29% 0.0144 60);
+  --border-default: oklch(36% 0.0156 60);
+  --border-strong: oklch(48% 0.0156 60);
+  --text-primary: oklch(96% 0.0048 60);
+  --text-secondary: oklch(81% 0.0096 60);
+  --text-tertiary: oklch(67% 0.0108 60);
+  --text-disabled: oklch(48% 0.0108 60);
+  --accent: oklch(76% 0.11 55);
+  --accent-hover: oklch(82% 0.10 55);
+  --accent-active: oklch(70% 0.11 55);
+  --accent-surface: oklch(76% 0.11 55 / 0.14);
+  --accent-border: oklch(76% 0.11 55 / 0.42);
+  --rail-bg: oklch(30% 0.055 42);
+  --rail-bg-active: oklch(36% 0.065 42);
+  --rail-text: oklch(97% 0.0036 60);
+  --rail-text-secondary: oklch(83% 0.0144 60);
+  --tile-mark: oklch(62% 0.13 42);
+}
+
+/* Salvia, el otro claro: blanco con un punto verde, lateral salvia y acento verde. */
+.light[data-palette='salvia'] {
+  --surface-base: oklch(96.5% 0.0140 150);
+  --surface-raised: oklch(93.8% 0.0216 150);
+  --surface-sunken: oklch(90.8% 0.0278 150);
+  --surface-overlay: oklch(99.1% 0.0070 150);
+  --surface-card: oklch(99.1% 0.0070 150);
+  --border-subtle: oklch(89.0% 0.0320 150);
+  --border-default: oklch(83.0% 0.0382 150);
+  --border-strong: oklch(69.5% 0.0430 150);
+  --text-primary: oklch(22% 0.0340 150);
+  --text-secondary: oklch(40% 0.0340 150);
+  --text-tertiary: oklch(50% 0.0340 150);
+  --text-disabled: oklch(70% 0.0320 150);
+  --accent: oklch(46% 0.09 152);
+  --accent-hover: oklch(40% 0.09 152);
+  --accent-active: oklch(35% 0.07 152);
+  --accent-surface: oklch(46% 0.09 152 / 0.09);
+  --accent-border: oklch(46% 0.09 152 / 0.38);
+  --rail-bg: oklch(90.5% 0.025 150);
+  --rail-bg-active: oklch(85.5% 0.033 150);
+  --rail-text: oklch(22% 0.025 150);
+  --rail-text-secondary: oklch(42% 0.025 150);
+  --tile-mark: oklch(52% 0.09 152);
+  --shadow-sm: 0 1px 2px oklch(25% 0.0280 150 / 0.06);
+  --shadow-md: 0 4px 12px oklch(25% 0.0280 150 / 0.09), 0 1px 2px oklch(25% 0.0280 150 / 0.05);
+  --shadow-lg: 0 16px 40px oklch(25% 0.0280 150 / 0.14), 0 2px 6px oklch(25% 0.0280 150 / 0.06);
+}
+
 :root {
   /* --- Tipografía --------------------------------------------------------
    * Schibsted Grotesk y JetBrains Mono van empaquetadas (`@font-face` en

@@ -233,12 +233,22 @@ export type Density = 'comodo' | 'compacto';
 /** Tema elegido. `system` sigue la preferencia del sistema operativo. */
 export type ThemeMode = 'dark' | 'light' | 'system';
 
+/** Paleta del tema oscuro. `grafito` es la de por defecto. */
+export type DarkPalette = 'grafito' | 'tierra';
+
+/** Paleta del tema claro. `piedra` es la de por defecto. */
+export type LightPalette = 'piedra' | 'salvia';
+
 /** Lo que se persiste entre sesiones para recuperar la última vista. */
 export interface ViewState {
   filters: FilterState;
   sidebar_collapsed: boolean;
   density: Density;
   theme: ThemeMode;
+  /** Paleta que se usa cuando el tema es oscuro. */
+  dark_palette: DarkPalette;
+  /** Paleta que se usa cuando el tema es claro. */
+  light_palette: LightPalette;
   /** Idioma de la interfaz; `system` sigue al del sistema. */
   lang: LangPreference;
 }
