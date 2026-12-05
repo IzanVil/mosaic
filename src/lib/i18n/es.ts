@@ -423,6 +423,17 @@ export const es = {
   'gestor.confirmarBorrar': 'Borrar',
   'selector.vacio': 'Todavía no hay etiquetas. Escribe un nombre para crear la primera.',
 
+  // Apariencia
+  'apariencia.titulo': 'Apariencia',
+  'apariencia.texto':
+    'El botón de la cabecera cambia entre el tema oscuro, el claro y el del sistema. Aquí eliges los colores de cada uno.',
+  'apariencia.oscuro': 'Tema oscuro',
+  'apariencia.claro': 'Tema claro',
+  'apariencia.grafito': 'Grafito',
+  'apariencia.tierra': 'Tierra',
+  'apariencia.piedra': 'Piedra',
+  'apariencia.salvia': 'Salvia',
+
   // Idioma
   'idioma.titulo': 'Idioma · Language',
   'idioma.sistema': 'El del sistema',

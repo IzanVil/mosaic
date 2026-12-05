@@ -60,6 +60,21 @@
   --tile-verdigris: oklch(66% 0.09 175);
   --tile-terracotta: oklch(62% 0.14 40);
 
+  /* Muestras de Ajustes: fondo, lateral y acento de cada paleta, iguales en los dos temas
+   * para que se vea cómo es cada una aunque no sea la activa. */
+  --swatch-grafito-bg: oklch(17% 0.006 264);
+  --swatch-grafito-rail: oklch(23% 0.008 264);
+  --swatch-grafito-accent: oklch(72% 0.12 258);
+  --swatch-tierra-bg: oklch(17% 0.012 60);
+  --swatch-tierra-rail: oklch(30% 0.055 42);
+  --swatch-tierra-accent: oklch(76% 0.11 55);
+  --swatch-piedra-bg: oklch(96.5% 0.008 80);
+  --swatch-piedra-rail: oklch(91% 0.01 80);
+  --swatch-piedra-accent: oklch(50% 0.12 45);
+  --swatch-salvia-bg: oklch(96.5% 0.014 150);
+  --swatch-salvia-rail: oklch(90.5% 0.025 150);
+  --swatch-salvia-accent: oklch(46% 0.09 152);
+
   /* --- Semánticos --------------------------------------------------------
    * Cada uno con su pareja de superficie, para no calcularla en el componente.
    * No comparten matiz con el acento: un aviso no puede confundirse con un

@@ -387,6 +387,16 @@ export const en: { [K in keyof typeof es]: (typeof es)[K] } = {
   'gestor.confirmarBorrar': 'Delete',
   'selector.vacio': 'No tags yet. Type a name to create the first one.',
 
+  'apariencia.titulo': 'Appearance',
+  'apariencia.texto':
+    'The button in the header switches between the dark theme, the light theme and the system one. Here you choose the colors of each.',
+  'apariencia.oscuro': 'Dark theme',
+  'apariencia.claro': 'Light theme',
+  'apariencia.grafito': 'Graphite',
+  'apariencia.tierra': 'Earth',
+  'apariencia.piedra': 'Stone',
+  'apariencia.salvia': 'Sage',
+
   'idioma.titulo': 'Idioma · Language',
   'idioma.sistema': 'System',
   'idioma.es': 'Español',

@@ -3,6 +3,7 @@
   import { ChevronDown, FolderPlus, Trash2 } from '@lucide/svelte';
 
   import { chooseFolder } from '../api/dialog';
+  import AppearanceSection from '../components/AppearanceSection.svelte';
   import BackupSection from '../components/BackupSection.svelte';
   import EmptyState from '../components/EmptyState.svelte';
   import ExcludedDirsEditor from '../components/ExcludedDirsEditor.svelte';
@@ -101,6 +102,8 @@
         <ChevronDown size={14} strokeWidth={1.75} class="flecha" />
       </span>
     </label>
+
+    <AppearanceSection />
 
     <header class="cabecera">
       <div>

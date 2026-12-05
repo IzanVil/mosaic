@@ -93,3 +93,25 @@ test('buscar un proyecto en la paleta y abrir su detalle', async ({ page }) => {
   await expect(paleta).toBeHidden();
   await expect(page.locator('#titulo-proyecto')).toHaveText('panel-clientes');
 });
+
+test('elegir la paleta del tema oscuro y la del claro en Ajustes', async ({ page }) => {
+  await abrir(page);
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-palette', 'grafito');
+
+  await page.getByRole('button', { name: 'Ajustes', exact: true }).click();
+  const oscuro = page.getByRole('group', { name: 'Tema oscuro' });
+  const claro = page.getByRole('group', { name: 'Tema claro' });
+
+  await oscuro.getByRole('button', { name: 'Tierra' }).click();
+  await expect(html).toHaveAttribute('data-palette', 'tierra');
+  await expect(oscuro.getByRole('button', { name: 'Tierra' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(oscuro.getByRole('button', { name: 'Grafito' })).toHaveAttribute('aria-pressed', 'false');
+
+  // La paleta clara se elige aunque ahora se vea el oscuro, y se usa al pasar a claro.
+  await claro.getByRole('button', { name: 'Salvia' }).click();
+  await expect(html).toHaveAttribute('data-palette', 'tierra');
+  await page.getByRole('button', { name: /^Tema oscuro/ }).click();
+  await expect(html).toHaveClass(/light/);
+  await expect(html).toHaveAttribute('data-palette', 'salvia');
+});
