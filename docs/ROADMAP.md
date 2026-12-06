@@ -381,7 +381,7 @@ Mundo visual nuevo: paleta, letra y tarjeta. El porqué está en `docs/DESIGN.md
       `scripts/demo/` en cobalto liso
 - [x] Publicado en Mosaic 0.4.0 el 2026-11-19
 
-## Para la 0.5 · EN CURSO
+## Para la 0.5 · HECHO
 
 - [x] Ordenar por último commit: los que no tienen fecha (sin repositorio,
       sin commits o sin leer) van al final en las dos direcciones
@@ -394,12 +394,15 @@ Mundo visual nuevo: paleta, letra y tarjeta. El porqué está en `docs/DESIGN.md
 - [x] Cuatro paletas en lugar del cobalto de Azulejo, elegibles en Ajustes →
       Apariencia: Grafito o Tierra para el tema oscuro, Piedra o Salvia para
       el claro. El botón de la cabecera sigue cambiando de tema
-- [ ] Al publicar: README y web con el filtro nuevo
-- [ ] Al publicar: capturas, GIF y web con las paletas nuevas (hoy enseñan
-      Azulejo). La web decide aparte si deja el cobalto
+- [x] README y web con el filtro nuevo
+- [x] Capturas, GIF y web con las paletas nuevas: la web pasa a Piedra y
+      Grafito, con los bordes del tema claro más marcados
+- [x] Publicado en Mosaic 0.5.0 el 2026-12-06
 
 ## Mantenimiento
 
+- [x] Mosaic 0.5.0 publicado el 2026-12-06: cuatro paletas elegibles, orden
+      por último commit, filtro de inactividad y `url`/`cookie` al día
 - [x] Mosaic 0.4.0 publicado el 2026-11-19: el aspecto Azulejo y `libz-sys`
       1.1.33
 - [x] Mosaic 0.3.1 publicado el 2026-11-16: el botón de Git ya dice «sin
