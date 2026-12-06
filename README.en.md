@@ -96,11 +96,11 @@ forgotten about, and opening the one you want means `cd`, `ls` and guessing.
     </td>
     <td valign="top">
       <h3>🎯 Search and filters</h3>
-      Fuzzy search that ignores accents and capitals. Filter by tag, language, Git state or pinned.
+      Fuzzy search that ignores accents and capitals. Filter by tag, language, Git state, pinned or months without commits, and sort by the last commit.
     </td>
     <td valign="top">
       <h3>🌗 Light or dark</h3>
-      Or whatever your system uses. Mosaic remembers the theme, filters and sort order between sessions.
+      Or whatever your system uses, with two palettes for each. Mosaic remembers the theme, filters and sort order between sessions.
     </td>
   </tr>
   <tr>
@@ -184,7 +184,7 @@ forgotten about, and opening the one you want means `cd`, `ls` and guessing.
 
 <p align="center">
   <img src="docs/img/en/temas.png" alt="The board split diagonally: the left half in dark theme and the right half in light theme">
-  <br><sub><b>Two themes</b> with the same palette, and a button in the header to switch between them.</sub>
+  <br><sub><b>Two themes</b>, Graphite and Stone by default, and a button in the header to switch between them. Settings has two more palettes: Earth and Sage.</sub>
 </p>
 
 ## 🚀 Getting started
@@ -281,7 +281,7 @@ are in the [roadmap](docs/ROADMAP.md) (in Spanish).
 | ✅ | **Git** | Live status with background refresh |
 | ✅ | **Board** | Cards, pinning, and opening in your editor and terminal |
 | ✅ | **Tags and filters** | Fuzzy search and a view that's saved between sessions |
-| ✅ | **Design** | Its own design system, light and dark themes |
+| ✅ | **Design** | Its own design system, light and dark themes with two palettes each |
 | ✅ | **Project page** | README, history, branches and notes |
 | ✅ | **Polish** | Advanced settings, shortcuts, backup and compact mode |
 | ✅ | **Languages** | English and Spanish, Windows installers included |
@@ -415,7 +415,7 @@ with `MOSAIC_LOG` (for example, `MOSAIC_LOG=debug pnpm tauri dev`).
   <tr>
     <td width="33%" valign="top"><b>Backend</b><br><sub>Rust and <a href="https://tauri.app">Tauri 2</a>. SQLite through <code>rusqlite</code>. Repositories read with <code>git2</code>, built without network support.</sub></td>
     <td width="33%" valign="top"><b>Frontend</b><br><sub><a href="https://svelte.dev">Svelte 5</a> with strict TypeScript and Vite. Fuzzy search with <code>fuse.js</code>.</sub></td>
-    <td width="33%" valign="top"><b>Design</b><br><sub>Its own tokens in oklch, glazed white and cobalt. Schibsted Grotesk and JetBrains Mono are bundled.</sub></td>
+    <td width="33%" valign="top"><b>Design</b><br><sub>Its own tokens in oklch and four palettes: Graphite, Earth, Stone and Sage. Schibsted Grotesk and JetBrains Mono are bundled.</sub></td>
   </tr>
 </table>
 

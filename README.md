@@ -96,11 +96,11 @@ no recuerdas, y para abrir la que buscas toca `cd`, `ls` y adivinar.
     </td>
     <td valign="top">
       <h3>🎯 Búsqueda y filtros</h3>
-      Búsqueda difusa que ignora acentos y mayúsculas. Filtra por etiqueta, lenguaje, estado de Git o destacados.
+      Búsqueda difusa que ignora acentos y mayúsculas. Filtra por etiqueta, lenguaje, estado de Git, destacados o meses sin commits, y ordena por el último commit.
     </td>
     <td valign="top">
       <h3>🌗 Claro u oscuro</h3>
-      O el del sistema. Mosaic recuerda el tema, los filtros y el orden entre sesiones.
+      O el del sistema, con dos paletas para cada uno. Mosaic recuerda el tema, los filtros y el orden entre sesiones.
     </td>
   </tr>
   <tr>
@@ -184,7 +184,7 @@ no recuerdas, y para abrir la que buscas toca `cd`, `ls` y adivinar.
 
 <p align="center">
   <img src="docs/img/temas.png" alt="El tablero partido en diagonal: la mitad izquierda en tema oscuro y la derecha en tema claro">
-  <br><sub><b>Dos temas</b> con la misma paleta, y un botón en la cabecera para cambiar de uno a otro.</sub>
+  <br><sub><b>Dos temas</b>, Grafito y Piedra por defecto, y un botón en la cabecera para cambiar de uno a otro. En Ajustes hay dos paletas más: Tierra y Salvia.</sub>
 </p>
 
 ## 🚀 Empezar
@@ -279,7 +279,7 @@ En un único fichero SQLite. Para empezar de cero, cierra Mosaic y bórralo.
 | ✅ | **Git** | Estado en vivo con refresco en segundo plano |
 | ✅ | **Tablero** | Tarjetas, destacados y apertura en editor y terminal |
 | ✅ | **Etiquetas y filtros** | Búsqueda difusa y vista guardada entre sesiones |
-| ✅ | **Diseño** | Sistema propio, tema claro y oscuro |
+| ✅ | **Diseño** | Sistema propio, tema claro y oscuro con dos paletas cada uno |
 | ✅ | **Detalle de proyecto** | README, historial, ramas y notas |
 | ✅ | **Pulido** | Ajustes avanzados, atajos, copia de seguridad y modo compacto |
 | ✅ | **Idiomas** | Español e inglés, también los instaladores de Windows |
@@ -413,7 +413,7 @@ controlan con `MOSAIC_LOG` (por ejemplo, `MOSAIC_LOG=debug pnpm tauri dev`).
   <tr>
     <td width="33%" valign="top"><b>Backend</b><br><sub>Rust y <a href="https://tauri.app">Tauri 2</a>. SQLite con <code>rusqlite</code>. Repositorios leídos con <code>git2</code>, compilado sin soporte de red.</sub></td>
     <td width="33%" valign="top"><b>Frontend</b><br><sub><a href="https://svelte.dev">Svelte 5</a> con TypeScript estricto y Vite. Búsqueda difusa con <code>fuse.js</code>.</sub></td>
-    <td width="33%" valign="top"><b>Diseño</b><br><sub>Tokens propios en oklch, blanco esmaltado y cobalto. Schibsted Grotesk y JetBrains Mono van empaquetadas.</sub></td>
+    <td width="33%" valign="top"><b>Diseño</b><br><sub>Tokens propios en oklch y cuatro paletas: Grafito, Tierra, Piedra y Salvia. Schibsted Grotesk y JetBrains Mono van empaquetadas.</sub></td>
   </tr>
 </table>
 
