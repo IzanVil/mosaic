@@ -87,8 +87,11 @@ etiqueta.
 
 **Contraste medido** (2026-12-06) en las cuatro: texto primario, secundario y
 terciario, acento y texto del lateral pasan de 4,5:1 sobre fondo, tarjeta y
-`raised`. `--border-strong` se queda entre 2,4 y 2,9:1, como en Azulejo: solo
-marca el paso del ratón.
+`raised`. En los oscuros, `--border-strong` se queda entre 2,4 y 2,9:1, como en
+Azulejo: solo marca el paso del ratón. En los claros los bordes van más
+marcados desde el 2026-12-09: con el gris cálido de Piedra se perdían
+(`--border-default` daba 1,5:1). Ahora el normal da 1,9:1 sobre el fondo y
+`--border-strong`, 3:1 o más; la web usa los mismos valores.
 
 **Semánticos con su superficie incluida**, y sin compartir matiz con el acento:
 un aviso no puede confundirse con un elemento activo. Por eso `info` pasó del
