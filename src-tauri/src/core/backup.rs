@@ -828,6 +828,29 @@ mod tests {
     }
 
     #[test]
+    fn rejects_deeply_nested_raw_values_without_overflowing_the_stack() {
+        // RUSTSEC-2026-0650: serde_json < 1.0.157 se saltaba su tope de anidamiento
+        // con la clave privada de `RawValue`, y una copia de unos 40 KB cerraba la app.
+        let mut texto = "1".to_string();
+        for _ in 0..200 {
+            let dentro = format!("{}{texto}{}", "[".repeat(120), "]".repeat(120))
+                .replace('\\', "\\u005c")
+                .replace('"', "\\u0022");
+            texto = format!(r#"{{"$serde_json::private::RawValue":"{dentro}"}}"#);
+        }
+        assert!(texto.len() as u64 <= MAX_BACKUP_BYTES);
+
+        // La pila de los hilos de Tauri, para no depender de la del ejecutor de tests.
+        let err = std::thread::Builder::new()
+            .stack_size(2 * 1024 * 1024)
+            .spawn(move || parse_backup(&texto).unwrap_err().to_string())
+            .unwrap()
+            .join()
+            .unwrap();
+        assert_eq!(err, "el fichero no es una copia de Mosaic");
+    }
+
+    #[test]
     fn rejects_a_newer_format_with_a_clear_message() {
         let db = db();
         let mut value = serde_json::to_value(exportar(&db, false)).unwrap();
