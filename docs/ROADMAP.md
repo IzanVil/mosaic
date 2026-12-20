@@ -401,6 +401,9 @@ Mundo visual nuevo: paleta, letra y tarjeta. El porqué está en `docs/DESIGN.md
 
 ## Mantenimiento
 
+- [x] Mosaic 0.5.1 publicado el 2026-12-20: `serde_json` 1.0.157
+      (RUSTSEC-2026-0650: una copia preparada a propósito cerraba la app al
+      importarla) y bordes más marcados en Piedra y Salvia
 - [x] Mosaic 0.5.0 publicado el 2026-12-06: cuatro paletas elegibles, orden
       por último commit, filtro de inactividad y `url`/`cookie` al día
 - [x] Mosaic 0.4.0 publicado el 2026-11-19: el aspecto Azulejo y `libz-sys`
