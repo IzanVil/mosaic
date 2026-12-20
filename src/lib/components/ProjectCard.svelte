@@ -33,6 +33,12 @@
   /** Las dos últimas partes de la ruta: el prefijo es el de todas; la entera, en el tooltip. */
   // Solo la carpeta que lo contiene: el nombre ya está encima y repetirlo era ruido.
   let folder = $derived(parentFolder(project.path));
+  let nameButton: HTMLButtonElement | undefined = $state();
+  /** Si el nombre no cabe, la pista lo enseña entero: dos nombres que solo difieren al final se verían iguales. */
+  let nameCut = $state(false);
+  const measureName = () => {
+    nameCut = !!nameButton && nameButton.scrollWidth > nameButton.clientWidth;
+  };
   let band = $derived(tagBand(project.tags.map((tag) => tag.color)));
   let date = $derived(cardDate(project, $filters));
 
@@ -59,6 +65,9 @@
         <button
           type="button"
           class="nombre"
+          bind:this={nameButton}
+          onmouseenter={measureName}
+          onfocus={measureName}
           data-proyecto={project.id}
           onclick={() => openProjectDetail(project.id)}
           aria-describedby="pista-{project.id}"
@@ -66,7 +75,10 @@
           {project.name}
         </button>
       </h3>
-      <span class="pista" id="pista-{project.id}" role="tooltip">{$t('tarjeta.pista')}</span>
+      <span class="pista" id="pista-{project.id}" role="tooltip">
+        {#if nameCut}<span class="pista-nombre">{project.name}</span>{/if}
+        {$t('tarjeta.pista')}
+      </span>
     </div>
 
     <button
@@ -281,6 +293,12 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  .pista-nombre {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
   }
   .titulo:has(.nombre:hover) .pista,
   .titulo:has(.nombre:focus-visible) .pista {

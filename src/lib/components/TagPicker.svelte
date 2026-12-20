@@ -157,7 +157,7 @@
           <li>
             <button type="button" class="opcion" onclick={() => toggle(tag)} disabled={busy}>
               <span class="color" style="background-color: {tag.color};"></span>
-              <span class="nombre">{tag.name}</span>
+              <span class="nombre" title={tag.name}>{tag.name}</span>
               {#if assignedIds.has(tag.id)}
                 <Check size={14} strokeWidth={1.75} class="marca" />
               {/if}

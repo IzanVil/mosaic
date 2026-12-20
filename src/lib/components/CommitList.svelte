@@ -27,7 +27,7 @@
         <span class="resumen" title={commit.summary}>{commit.summary}</span>
         <span class="meta">
           <code title={commit.sha}>{commit.short_sha}</code>
-          <span class="autor">{commit.author_name}</span>
+          <span class="autor" title={commit.author_name}>{commit.author_name}</span>
           <span class="cuando">{formatRelativeTime(commit.committed_at, $lang)}</span>
         </span>
       </li>
