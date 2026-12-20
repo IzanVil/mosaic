@@ -67,7 +67,7 @@
     <ul class="chips" aria-label={$t('ajustes.excluidas')}>
       {#each dirs as dir (dir)}
         <li>
-          <code>{dir}</code>
+          <code title={dir}>{dir}</code>
           <button type="button" onclick={() => remove(dir)} aria-label={$t('excluidas.dejar', { nombre: dir })} title={$t('excluidas.dejar', { nombre: dir })}>
             <X size={12} strokeWidth={2} />
           </button>
@@ -126,10 +126,16 @@
     align-items: center;
     gap: 2px;
     padding: 2px 2px 2px var(--space-2);
+    max-width: 100%;
     border-radius: var(--radius-pill);
     background: var(--surface-raised);
   }
+  /* Un nombre de hasta 255 caracteres no puede empujar la X fuera de la ventana. */
   .chips code {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-family: var(--font-mono);
     font-size: var(--text-code);
     line-height: var(--text-code-lh);
@@ -137,6 +143,7 @@
   }
   .chips button {
     display: inline-flex;
+    flex-shrink: 0;
     padding: 3px;
     border: 0;
     border-radius: var(--radius-pill);
