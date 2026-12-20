@@ -96,7 +96,7 @@
     {#if project.primary_language}<span class="lenguaje">{project.primary_language}</span>{/if}
     {#if branchLabel}
       {#if project.primary_language}<span class="sep">·</span>{/if}
-      <span class="rama" title={status?.branch === null ? $t('tarjeta.headSeparado') : undefined}>
+      <span class="rama" title={status?.branch === null ? $t('tarjeta.headSeparado') : status?.branch}>
         {branchLabel}
       </span>
       {#if status?.is_dirty}
@@ -327,7 +327,6 @@
 
   .estado {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-1);
     margin: 0;
@@ -341,10 +340,21 @@
   .sep {
     color: var(--text-disabled);
   }
+  /* Una sola línea: una rama como feature/PROJ-123-… se recorta en vez de crecer la tarjeta. */
+  .estado > * {
+    flex-shrink: 0;
+  }
   .rama {
     font-family: var(--font-mono);
     font-size: var(--text-code);
     color: var(--text-secondary);
+  }
+  .estado > .rama {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .sucio {
     color: var(--warning);
