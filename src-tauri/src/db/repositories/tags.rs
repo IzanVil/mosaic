@@ -1,8 +1,9 @@
 //! Repositorio de etiquetas.
 //!
-//! El nombre es único sin distinguir mayúsculas por el índice `idx_tags_name_ci`
-//! de la migración 002. [`create`] y [`update`] lo comprueban antes solo para dar
-//! un mensaje legible en vez del error crudo de SQLite.
+//! El nombre es único sin distinguir mayúsculas. Lo garantizan [`create`] y
+//! [`update`] comparando en Rust, porque el `lower()` del índice `idx_tags_name_ci`
+//! de la migración 002 solo baja la A-Z: «Árbol» y «árbol» le parecen distintas.
+//! El índice se queda de respaldo para los nombres ASCII.
 
 use rusqlite::{params, Connection, OptionalExtension, Row};
 
@@ -50,10 +51,16 @@ pub fn get_by_id(conn: &Connection, id: i64) -> Result<Tag> {
 
 /// Busca una etiqueta por nombre, ignorando mayúsculas y espacios de los extremos.
 pub fn get_by_name_ci(conn: &Connection, name: &str) -> Result<Option<Tag>> {
-    let sql = format!("SELECT {COLUMNS} FROM tags WHERE lower(name) = ?1");
-    Ok(conn
-        .query_row(&sql, params![tag::name_key(name)], row_to_tag)
-        .optional()?)
+    // Se compara en Rust y no con `lower()` de SQLite, que no conoce las mayúsculas acentuadas.
+    let key = tag::name_key(name);
+    let mut stmt = conn.prepare(&format!("SELECT {COLUMNS} FROM tags ORDER BY id"))?;
+    let mut rows = stmt.query_map([], row_to_tag)?;
+    rows.find(|tag| {
+        tag.as_ref()
+            .map_or(true, |tag| tag::name_key(&tag.name) == key)
+    })
+    .transpose()
+    .map_err(AppError::from)
 }
 
 /// Crea una etiqueta con el nombre y el color ya normalizados.
@@ -360,5 +367,31 @@ mod tests {
             .with_conn(|conn| get_by_name_ci(conn, "otra"))
             .unwrap()
             .is_none());
+    }
+
+    #[test]
+    fn names_are_unique_ignoring_case_beyond_ascii() {
+        // El `lower()` de SQLite solo baja la A-Z: «Árbol» y «árbol» pasaban por distintas.
+        let db = Db::open_in_memory().unwrap();
+        let arbol = db
+            .with_conn(|conn| create(conn, "Árbol", "#3B82F6", 0))
+            .unwrap();
+        let found = db.with_conn(|conn| get_by_name_ci(conn, "árbol")).unwrap();
+        assert_eq!(found.map(|t| t.id), Some(arbol.id));
+
+        db.with_conn(|conn| create(conn, "ñandú", "#3B82F6", 0))
+            .unwrap();
+        let err = db
+            .with_conn(|conn| create(conn, "Ñandú", "#EF4444", 0))
+            .unwrap_err();
+        assert!(matches!(err, AppError::Validation(_)), "{err}");
+
+        let otra = db
+            .with_conn(|conn| create(conn, "otra", "#EF4444", 0))
+            .unwrap();
+        let err = db
+            .with_conn(|conn| update(conn, otra.id, "ÁRBOL", "#EF4444"))
+            .unwrap_err();
+        assert!(matches!(err, AppError::Validation(_)), "{err}");
     }
 }

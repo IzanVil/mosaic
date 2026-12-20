@@ -80,7 +80,7 @@ pub fn normalize_color(raw: &str) -> Result<String> {
     Ok(format!("#{}", hex.to_ascii_uppercase()))
 }
 
-/// Clave de unicidad sin mayúsculas; tiene que coincidir con el `lower(name)` del índice de la 002.
+/// Clave de unicidad sin mayúsculas, también las acentuadas (que el `lower()` de SQLite no baja).
 pub fn name_key(name: &str) -> String {
     name.trim().to_lowercase()
 }
@@ -173,8 +173,9 @@ mod tests {
     }
 
     #[test]
-    fn name_key_matches_the_sql_index_expression() {
+    fn name_key_ignores_case_and_surrounding_spaces() {
         assert_eq!(name_key("  Cliente  "), "cliente");
         assert_eq!(name_key("CLIENTE"), name_key("cliente"));
+        assert_eq!(name_key("ÁRBOL"), name_key("árbol"));
     }
 }

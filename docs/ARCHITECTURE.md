@@ -293,9 +293,13 @@ viven bajo una ruta deshabilitada o eliminada conservan su estado.
 
 `tags` y `project_tags` existen desde la migración `001`. La `002` añade un
 índice único sobre `lower(name)`: el `UNIQUE` de la `001` usa la colación BINARY
-de SQLite, así que «Cliente» y «cliente» habrían sido dos etiquetas distintas. La
-validación en `model/tag.rs` repite la comprobación antes de insertar, solo para
-poder devolver un mensaje legible en vez del error crudo de la base de datos.
+de SQLite, así que «Cliente» y «cliente» habrían sido dos etiquetas distintas.
+Pero el `lower()` de SQLite solo baja la A-Z, y «Árbol» y «árbol» le parecen
+distintas. Por eso la garantía la da `db/repositories/tags.rs`, que antes de
+crear o renombrar compara con `model::tag::name_key` (minúsculas Unicode). Es
+seguro porque todas las escrituras pasan por la misma conexión bajo mutex. El
+índice se queda de respaldo: con nombres ASCII coincide con Rust y nunca rechaza
+algo que Rust acepte.
 
 El nombre se guarda tal y como lo escribió el usuario, recortado, de 1 a 32
 caracteres y sin caracteres de control. El color se normaliza siempre a

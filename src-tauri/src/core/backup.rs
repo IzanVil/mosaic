@@ -536,6 +536,18 @@ mod tests {
     }
 
     #[test]
+    fn reimporting_your_own_backup_with_an_accented_capital_tag_works() {
+        let db = db();
+        db.with_conn(|c| tags::create(c, "Árbol", "#22C55E", 1))
+            .unwrap();
+        let copia = exportar(&db, true);
+
+        let plan = db.with_conn_mut(|c| apply_import(c, &copia, 200)).unwrap();
+        assert_eq!((plan.tags_added, plan.tags_existing), (0, 1));
+        assert_eq!(db.with_conn(tags::list_all).unwrap().len(), 1);
+    }
+
+    #[test]
     fn export_keeps_only_projects_with_something_to_save() {
         let db = db();
         let raiz = tempfile::tempdir().unwrap();
