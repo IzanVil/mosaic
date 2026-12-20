@@ -290,6 +290,8 @@
     padding: var(--space-1) var(--space-3);
     border: 1px solid var(--border-subtle);
     text-align: left;
+    /* El `anywhere` del README encogería las columnas a una letra; mejor que la tabla se desplace. */
+    overflow-wrap: normal;
   }
   .readme :global(th) {
     background: var(--surface-sunken);
