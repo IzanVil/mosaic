@@ -27,11 +27,38 @@ pub struct TagWithCount {
     pub project_count: i64,
 }
 
+/// Caracteres que no se ven: espacios, los de ancho cero y el guion opcional.
+fn is_invisible(c: char) -> bool {
+    c.is_whitespace()
+        || matches!(
+            c,
+            '\u{00AD}' | '\u{200B}' | '\u{200C}' | '\u{200D}' | '\u{2060}' | '\u{FEFF}'
+        )
+}
+
+/// Marcas de dirección del texto y separadores de línea: cambian cómo se pinta lo que hay alrededor.
+fn breaks_the_layout(c: char) -> bool {
+    matches!(
+        c,
+        '\u{061C}'
+            | '\u{200E}'
+            | '\u{200F}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2066}'..='\u{2069}'
+            | '\u{2028}'
+            | '\u{2029}'
+    )
+}
+
 /// Recorta el nombre de una etiqueta y exige de 1 a [`MAX_NAME_LEN`] caracteres.
 pub fn validate_name(raw: &str) -> Result<String> {
-    let name = raw.trim();
+    let name = raw.trim_matches(is_invisible);
 
-    if name.is_empty() {
+    // Un acento suelto no se ve sin una letra debajo.
+    let visible = name
+        .chars()
+        .any(|c| !is_invisible(c) && !('\u{0300}'..='\u{036F}').contains(&c));
+    if !visible {
         return Err(AppError::validation(
             "tag_name_empty",
             "el nombre de la etiqueta no puede estar vacío",
@@ -49,7 +76,7 @@ pub fn validate_name(raw: &str) -> Result<String> {
     }
 
     // Romperían el chip, y nadie los escribe a propósito.
-    if name.chars().any(|c| c.is_control()) {
+    if name.chars().any(|c| c.is_control() || breaks_the_layout(c)) {
         return Err(AppError::validation(
             "tag_name_control",
             "el nombre de la etiqueta no puede contener caracteres de control",
@@ -138,6 +165,51 @@ mod tests {
             validate_name("cli\nente").is_err(),
             "un salto de línea interior también es un carácter de control"
         );
+    }
+
+    #[test]
+    fn validate_name_rejects_names_with_nothing_visible() {
+        // Espacios de ancho cero o acentos sueltos: una etiqueta que no se ve.
+        for raw in [
+            "\u{200B}",
+            "\u{200B}\u{200C}\u{FEFF}",
+            "\u{0301}\u{0301}",
+            " \u{2060} ",
+        ] {
+            assert!(
+                matches!(validate_name(raw), Err(AppError::Validation(_))),
+                "{raw:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn validate_name_strips_invisible_characters_at_the_ends() {
+        // Si no, «\u{200B}cliente» sería otra «cliente» idéntica a la vista.
+        assert_eq!(validate_name("\u{200B}cliente\u{FEFF}").unwrap(), "cliente");
+    }
+
+    #[test]
+    fn validate_name_rejects_bidi_controls_and_line_separators() {
+        // U+202E da la vuelta al texto que lo sigue, también fuera del chip.
+        for raw in [
+            "\u{202E}etneilc",
+            "a\u{2066}b",
+            "a\u{200F}b",
+            "a\u{2028}b",
+            "a\u{2029}b",
+        ] {
+            assert!(
+                matches!(validate_name(raw), Err(AppError::Validation(_))),
+                "{raw:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn validate_name_keeps_emoji_joiners_and_accents_inside() {
+        assert!(validate_name("👨\u{200D}👩\u{200D}👧").is_ok());
+        assert_eq!(validate_name("cafe\u{0301}").unwrap(), "cafe\u{0301}");
     }
 
     #[test]
