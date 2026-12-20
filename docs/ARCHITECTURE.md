@@ -78,7 +78,10 @@ dato que el backend no manda. No se usa `unwrap()` fuera de los tests.
 El escáner recorre cada raíz con `walkdir` y `follow_links(false)`, lo que lo
 hace inmune a los ciclos de enlaces simbólicos. La profundidad cuenta la raíz
 como nivel 0. Si el recorrido supera `max_entries_per_scan` entradas se aborta y
-el resumen lo marca como truncado.
+el resumen lo marca como truncado. Una carpeta cuyo nombre no es UTF-8 (posible en
+Linux, por ejemplo al descomprimir un zip antiguo en Latin-1) se salta con un
+aviso en el registro: la base guarda las rutas como texto y no podría volver a
+abrirla.
 
 Una carpeta es **candidata** si contiene alguno de los marcadores: `.git`,
 `package.json`, `Cargo.toml`, `pyproject.toml`, `go.mod`, `pom.xml`,

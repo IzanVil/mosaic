@@ -137,6 +137,13 @@ pub fn discover(root: &Path, options: &ScanOptions) -> ScanOutcome {
             continue;
         }
 
+        // La base guarda rutas como texto: una carpeta con nombre que no es UTF-8
+        // (un zip viejo en Latin-1) no se puede registrar, pero no debe tumbar el escaneo.
+        if entry.path().to_str().is_none() {
+            tracing::warn!(path = %entry.path().display(), "ruta que no es UTF-8, se omite");
+            continue;
+        }
+
         candidates.push(Candidate {
             path: entry.path().to_path_buf(),
             depth: entry.depth(),

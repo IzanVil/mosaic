@@ -187,3 +187,41 @@ fn startup_scan_is_off_by_default() {
     );
     assert_eq!(db.with_conn(projects_repo::count).unwrap(), 0);
 }
+
+/// En Linux un nombre de carpeta puede no ser UTF-8 (un zip viejo en Latin-1, por ejemplo).
+/// macOS y Windows no lo permiten.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_folder_whose_name_is_not_utf8_is_skipped_without_breaking_the_scan() {
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+
+    let tmp = tempfile::tempdir().unwrap();
+    let root = fs::canonicalize(tmp.path()).unwrap();
+    touch(&root.join("antes/Cargo.toml"));
+    touch(
+        &root
+            .join(OsStr::from_bytes(b"a\xf1o-latin1"))
+            .join("package.json"),
+    );
+    touch(&root.join("zzz-despues/go.mod"));
+    let db = db_with_root(&root);
+
+    let summary = run_full_scan(&db).unwrap();
+    let mut names: Vec<String> = db
+        .with_conn(projects_repo::list_all)
+        .unwrap()
+        .into_iter()
+        .map(|p| p.name)
+        .collect();
+    names.sort();
+    assert_eq!(names, ["antes", "zzz-despues"]);
+    assert_eq!(summary.projects_found, 2);
+
+    fs::remove_dir_all(root.join("antes")).unwrap();
+    let again = run_full_scan(&db).unwrap();
+    assert_eq!(
+        again.projects_missing, 1,
+        "el resto del escaneo sigue marcando ausentes"
+    );
+}
