@@ -309,12 +309,15 @@ export const es = {
   'copia.planFijados': ({ n }: N) => `Fija ${n} ${n === 1 ? 'proyecto' : 'proyectos'}.`,
   'copia.planNotas': ({ n }: N) => `Añade notas a ${n} ${n === 1 ? 'proyecto' : 'proyectos'}.`,
   'copia.planNada': 'No cambia nada: ya tienes todo lo que trae esta copia.',
-  'copia.planConflictos': ({ nombres, n }: { nombres: string; n: number }) =>
-    `${nombres}: ya ${n === 1 ? 'tiene' : 'tienen'} notas distintas. Se quedan las tuyas.`,
-  'copia.planRutasFaltan': ({ rutas, n }: { rutas: string; n: number }) =>
+  'copia.planConflictos': ({ n }: N) =>
     n === 1
-      ? `1 ruta no existe en este equipo y se salta: ${rutas}.`
-      : `${n} rutas no existen en este equipo y se saltan: ${rutas}.`,
+      ? '1 proyecto ya tiene notas distintas; se quedan las tuyas:'
+      : `${n} proyectos ya tienen notas distintas; se quedan las tuyas:`,
+  'copia.planRutasFaltan': ({ n }: N) =>
+    n === 1
+      ? '1 ruta no existe en este equipo y se salta:'
+      : `${n} rutas no existen en este equipo y se saltan:`,
+  'copia.yMas': ({ n }: N) => `y ${n} más`,
   'copia.planEtiquetasExisten': ({ n }: N) =>
     n === 1
       ? '1 etiqueta ya existía y conserva su color.'

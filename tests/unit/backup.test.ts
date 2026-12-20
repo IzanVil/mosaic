@@ -67,10 +67,19 @@ describe('describePlan', () => {
       'Ajustes: cambia profundidad, editor.',
       'Crea 1 etiqueta.',
       'Pone 3 etiquetas a tus proyectos.',
-      'api: ya tiene notas distintas. Se quedan las tuyas.',
-      '2 rutas no existen en este equipo y se saltan: /a, /b.',
+      '1 proyecto ya tiene notas distintas; se quedan las tuyas:',
+      '2 rutas no existen en este equipo y se saltan:',
     ]);
     expect(lines.map((l) => l.tone)).toEqual(['change', 'change', 'change', 'warning', 'warning']);
+    expect(lines.map((l) => l.items)).toEqual([undefined, undefined, undefined, ['api'], ['/a', '/b']]);
+  });
+
+  it('enseña las cinco primeras de una lista larga y cuenta las demás', () => {
+    const rutas = Array.from({ length: 25 }, (_, i) => `/r/${i}`);
+    const [line] = describePlan(plan({ scan_paths_missing: rutas }), 'es').filter((l) => l.items);
+    expect(line?.text).toBe('25 rutas no existen en este equipo y se saltan:');
+    expect(line?.items).toEqual(rutas.slice(0, 5));
+    expect(line?.more).toBe('y 20 más');
   });
 
   it('avisa de que la copia no trae trabajo', () => {
@@ -92,8 +101,8 @@ describe('describePlan', () => {
     expect(lines.map((l) => l.text)).toEqual([
       'Settings: changes depth, editor.',
       'Creates 1 tag.',
-      'api, web: already have different notes. Yours are kept.',
-      "1 folder doesn't exist on this computer and is skipped: /a.",
+      '2 projects already have different notes; yours are kept:',
+      "1 folder doesn't exist on this computer and is skipped:",
       '2 tags already existed and keep their color.',
     ]);
   });

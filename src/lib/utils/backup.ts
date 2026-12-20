@@ -9,6 +9,21 @@ import type { ExportSummary, ImportPlan } from '../types';
 export interface PlanLine {
   text: string;
   tone: 'change' | 'note' | 'warning';
+  /** Lo que la frase enumera (rutas, proyectos), uno por línea y como mucho [`MAX_ITEMS`]. */
+  items?: string[];
+  /** «y N más» si la lista se cortó. */
+  more?: string;
+}
+
+/** Cuántos elementos de una lista se enseñan: veinticinco rutas pegadas no se leen. */
+const MAX_ITEMS = 5;
+
+function listed(text: string, all: string[], language: Lang): PlanLine {
+  const line: PlanLine = { tone: 'warning', text, items: all.slice(0, MAX_ITEMS) };
+  if (all.length > MAX_ITEMS) {
+    line.more = translate(language, 'copia.yMas', { n: all.length - MAX_ITEMS });
+  }
+  return line;
 }
 
 const SETTING_LABELS: Record<string, Extract<Key, `copia.ajuste.${string}`>> = {
@@ -68,22 +83,22 @@ export function describePlan(plan: ImportPlan, language: Lang = get(lang)): Plan
   }
 
   if (plan.notes_conflicts.length > 0) {
-    lines.push({
-      tone: 'warning',
-      text: translate(language, 'copia.planConflictos', {
-        nombres: plan.notes_conflicts.join(', '),
-        n: plan.notes_conflicts.length,
-      }),
-    });
+    lines.push(
+      listed(
+        translate(language, 'copia.planConflictos', { n: plan.notes_conflicts.length }),
+        plan.notes_conflicts,
+        language,
+      ),
+    );
   }
   if (plan.scan_paths_missing.length > 0) {
-    lines.push({
-      tone: 'warning',
-      text: translate(language, 'copia.planRutasFaltan', {
-        rutas: plan.scan_paths_missing.join(', '),
-        n: plan.scan_paths_missing.length,
-      }),
-    });
+    lines.push(
+      listed(
+        translate(language, 'copia.planRutasFaltan', { n: plan.scan_paths_missing.length }),
+        plan.scan_paths_missing,
+        language,
+      ),
+    );
   }
   if (plan.tags_existing > 0) {
     lines.push({

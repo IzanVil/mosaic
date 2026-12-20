@@ -83,7 +83,17 @@
       </p>
       <ul>
         {#each describePlan(state.plan, $lang) as line, index (index)}
-          <li class={line.tone}>{line.text}</li>
+          <li class={line.tone}>
+            {line.text}
+            {#if line.items}
+              <ul class="lista">
+                {#each line.items as item, i (i)}
+                  <li>{item}</li>
+                {/each}
+                {#if line.more}<li class="mas">{line.more}</li>{/if}
+              </ul>
+            {/if}
+          </li>
         {/each}
       </ul>
       <div class="acciones">
@@ -236,6 +246,24 @@
     padding-left: var(--space-5);
     font-size: var(--text-body);
     line-height: var(--text-body-lh);
+  }
+  .resumen ul.lista {
+    gap: 0;
+    margin-top: var(--space-1);
+    padding-left: var(--space-3);
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
+    line-height: var(--text-code-lh);
+    color: var(--text-secondary);
+  }
+  /* Partir y no recortar: las rutas suelen compartir el principio y se verían iguales. */
+  .lista li {
+    overflow-wrap: anywhere;
+  }
+  .lista .mas {
+    font-family: var(--font-sans);
+    color: var(--text-tertiary);
   }
   .change {
     color: var(--text-primary);

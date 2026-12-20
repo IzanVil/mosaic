@@ -284,12 +284,15 @@ export const en: { [K in keyof typeof es]: (typeof es)[K] } = {
   'copia.planFijados': ({ n }: N) => `Pins ${n} ${n === 1 ? 'project' : 'projects'}.`,
   'copia.planNotas': ({ n }: N) => `Adds notes to ${n} ${n === 1 ? 'project' : 'projects'}.`,
   'copia.planNada': 'Changes nothing: you already have everything this backup brings.',
-  'copia.planConflictos': ({ nombres, n }: { nombres: string; n: number }) =>
-    `${nombres}: already ${n === 1 ? 'has' : 'have'} different notes. Yours are kept.`,
-  'copia.planRutasFaltan': ({ rutas, n }: { rutas: string; n: number }) =>
+  'copia.planConflictos': ({ n }: N) =>
     n === 1
-      ? `1 folder doesn't exist on this computer and is skipped: ${rutas}.`
-      : `${n} folders don't exist on this computer and are skipped: ${rutas}.`,
+      ? '1 project already has different notes; yours are kept:'
+      : `${n} projects already have different notes; yours are kept:`,
+  'copia.planRutasFaltan': ({ n }: N) =>
+    n === 1
+      ? "1 folder doesn't exist on this computer and is skipped:"
+      : `${n} folders don't exist on this computer and are skipped:`,
+  'copia.yMas': ({ n }: N) => `and ${n} more`,
   'copia.planEtiquetasExisten': ({ n }: N) =>
     n === 1 ? '1 tag already existed and keeps its color.' : `${n} tags already existed and keep their color.`,
   'copia.planNoEncontrados': ({ n }: N) =>
