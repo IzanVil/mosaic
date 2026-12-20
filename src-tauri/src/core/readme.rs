@@ -8,6 +8,7 @@
 //! Se renderiza aquí y no en el webview para que el Markdown nunca se procese
 //! dentro de la ventana y el saneado lo cubra `cargo test`.
 
+use std::io::Read;
 use std::path::{Path, PathBuf};
 
 use pulldown_cmark::{html, Event, Options, Parser, Tag, TagEnd};
@@ -326,7 +327,12 @@ pub fn read(dir: &Path) -> Result<Option<ReadmePreview>> {
         return Ok(None);
     };
 
-    let bytes = std::fs::read(&path)?;
+    // Solo se lee lo que se enseña, más un byte para saber si había más: un README
+    // de cientos de MB no tiene por qué cargarse entero en memoria.
+    let mut bytes = Vec::new();
+    std::fs::File::open(&path)?
+        .take(MAX_BYTES as u64 + 1)
+        .read_to_end(&mut bytes)?;
     let truncated = bytes.len() > MAX_BYTES;
     // Cortar a mitad de un carácter deja un reemplazo visible: mejor que rechazar el fichero.
     let markdown = String::from_utf8_lossy(&bytes[..bytes.len().min(MAX_BYTES)]);
@@ -633,5 +639,15 @@ mod tests {
         let preview = read(tmp.path()).unwrap().unwrap();
         assert!(preview.truncated, "debe avisar de que se recortó");
         assert!(preview.html.len() <= MAX_BYTES + 256);
+    }
+
+    #[test]
+    fn read_marks_as_truncated_only_past_the_limit() {
+        let tmp = tempfile::tempdir().unwrap();
+        escribir(tmp.path(), "README.md", &"a".repeat(MAX_BYTES));
+        assert!(!read(tmp.path()).unwrap().unwrap().truncated);
+
+        escribir(tmp.path(), "README.md", &"a".repeat(MAX_BYTES + 1));
+        assert!(read(tmp.path()).unwrap().unwrap().truncated);
     }
 }
